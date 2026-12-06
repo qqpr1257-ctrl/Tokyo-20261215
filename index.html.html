@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="東京聖誕之旅" />
+  <meta name="theme-color" content="#9e2a2b" />
+  <title>🎄 2026 東京聖誕 8 天 7 夜</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b83227'/%3E%3Cstop offset='100%25' stop-color='%23781d19'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-size='92' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #9e2a2b;
+      --primary-light: #fdf2f2;
+      --accent: #1e5631;
+      --accent-light: #edf6f0;
+      --gold: #c99a2e;
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #e8e4dc;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #9e2a2b 0%, #6b1d1d 100%);
+      color: #fff;
+      padding: calc(var(--safe-top) + 18px) 18px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(158, 42, 43, 0.22);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-title h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      opacity: 0.88;
+    }
+
+    .countdown-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Weather Card inside Header */
+    .weather-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .weather-now {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .weather-now-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-icon-big {
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .weather-temp {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .weather-desc {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .weather-now-right {
+      text-align: right;
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .weather-forecast {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .weather-forecast::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wf-item {
+      flex: 0 0 auto;
+      min-width: 56px;
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 11px;
+      padding: 6px 6px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .wf-item .wf-icon {
+      font-size: 16px;
+      margin: 2px 0;
+    }
+
+    .wf-item .wf-rain {
+      font-size: 10px;
+      color: #bce3ff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+    }
+
+    /* Quick Action Chips */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.12s ease;
+      font-family: inherit;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quick-btn .qb-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .quick-btn .qb-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Section Title */
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 2px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #444;
+    }
+
+    /* 8-Day Grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 13px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+    }
+
+    .day-card:active {
+      transform: scale(0.97);
+    }
+
+    .dc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .dc-day {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .dc-emoji {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .dc-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .dc-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .dc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .dc-tag {
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #f1efe9;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .dc-tag.alert {
+      background: #fff1e6;
+      color: #c2410c;
+    }
+
+    .dc-tag.green {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* Day Detail View */
+    #detail-view {
+      display: none;
+    }
+
+    .detail-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 243, 239, 0.94);
+      backdrop-filter: blur(12px);
+      padding: calc(var(--safe-top) + 10px) 14px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-pager {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pager-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .detail-title-box h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .detail-title-box p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Option Switcher (for D4 and D7) */
+    .option-tabs {
+      display: flex;
+      background: #e6e2d8;
+      padding: 4px;
+      border-radius: 12px;
+      margin: 14px 0 16px;
+      gap: 4px;
+    }
+
+    .option-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Timeline Events */
+    .timeline {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: #ddd6ca;
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 13px;
+      margin-left: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+    }
+
+    .ev-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .ev-time {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .ev-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ev-desc {
+      font-size: 13.5px;
+      color: #444;
+      margin: 4px 0 8px;
+    }
+
+    .ev-tip {
+      background: #fff8eb;
+      border-left: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #7c5210;
+      margin-bottom: 10px;
+    }
+
+    .ev-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .act-map {
+      background: #e8f5e9;
+      color: #1b5e20;
+    }
+
+    .act-web {
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .act-transit {
+      background: #f3e5f5;
+      color: #6a1b9a;
+    }
+
+    /* Bottom Floating Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + var(--safe-bottom));
+      display: flex;
+      justify-content: space-around;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .dock-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    .dock-item span.di-ico {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .dock-item.active {
+      color: var(--primary);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(24px + var(--safe-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: #e5e1d8;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+
+    .info-row {
+      font-size: 13px;
+      margin: 4px 0;
+      color: #333;
+    }
+
+    /* Taxi Big Card */
+    .taxi-card {
+      background: #111;
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .taxi-jp-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 8px 0;
+      line-height: 1.35;
+      color: #ffd166;
+    }
+
+    .taxi-jp-addr {
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .taxi-note {
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    /* Currency Converter */
+    .calc-input-group {
+      margin-bottom: 12px;
+    }
+
+    .calc-input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .calc-res-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .calc-res-box .cr-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-res-box .cr-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .quick-jpy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .qj-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .add-check-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .add-check-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .add-check-row button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HOME VIEW ================= -->
+  <div id="home-view">
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="hero-title">
+          <h1>🎄 東京聖誕 8 天 7 夜</h1>
+          <p>2026/12/15（二）– 12/22（二）｜錦糸町基地</p>
+        </div>
+        <div class="countdown-pill" id="trip-badge">華航 CI100 / CI109</div>
+      </div>
+
+      <!-- Live Tokyo Weather + 7-day Forecast -->
+      <div class="weather-box" id="weather-box">
+        <div class="weather-now">
+          <div class="weather-now-left">
+            <div class="weather-icon-big" id="w-icon">⛅</div>
+            <div>
+              <div class="weather-temp" id="w-temp">--°C</div>
+              <div class="weather-desc" id="w-desc">載入東京即時天氣中...</div>
+            </div>
+          </div>
+          <div class="weather-now-right">
+            <div>東京（錦糸町）</div>
+            <div id="w-hl">最高 --° / 最低 --°</div>
+          </div>
+        </div>
+        <div class="weather-forecast" id="w-forecast"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Quick Tools -->
+      <div class="quick-bar">
+        <button class="quick-btn" onclick="openModal('modal-hotel')">
+          <span class="qb-icon">🏨</span>
+          <span class="qb-label">回飯店／航班</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('modal-calc')">
+          <span class="qb-icon">💴</span>
+          <span class="qb-label">日幣計算機</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('modal-check')">
+          <span class="qb-icon">✅</span>
+          <span class="qb-label">必帶清單</span>
+        </button>
+      </div>
+
+      <div class="section-label">
+        <span>📅 點選日期查看詳細行程</span>
+        <span style="font-size:12px; color:#888; font-weight:600;">共 8 天</span>
+      </div>
+
+      <!-- 8 Day Cards Grid -->
+      <div class="days-grid" id="days-grid"></div>
+    </main>
+  </div>
+
+  <!-- ================= DAY DETAIL VIEW ================= -->
+  <div id="detail-view">
+    <div class="detail-header">
+      <div class="detail-nav-row">
+        <button class="back-btn" onclick="showHome()">← 回首頁</button>
+        <div class="day-pager">
+          <button class="pager-btn" id="prev-day-btn" onclick="stepDay(-1)">上一天</button>
+          <button class="pager-btn" id="next-day-btn" onclick="stepDay(1)">下一天</button>
+        </div>
+      </div>
+      <div class="detail-title-box">
+        <h2 id="detail-title"></h2>
+        <p id="detail-sub"></p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="option-tabs-wrap"></div>
+      <div class="timeline" id="detail-timeline"></div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM DOCK ================= -->
+  <nav class="bottom-dock">
+    <button class="dock-item active" id="dock-home" onclick="showHome()">
+      <span class="di-ico">🏠</span>首頁
+    </button>
+    <button class="dock-item" onclick="openModal('modal-hotel')">
+      <span class="di-ico">🚕</span>回飯店
+    </button>
+    <button class="dock-item" onclick="openModal('modal-calc')">
+      <span class="di-ico">💴</span>匯率
+    </button>
+    <button class="dock-item" onclick="openModal('modal-check')">
+      <span class="di-ico">✅</span>清單
+    </button>
+  </nav>
+
+  <!-- ================= MODAL: HOTEL & FLIGHT & TAXI ================= -->
+  <div class="modal-overlay" id="modal-hotel" onclick="closeModalOutside(event, 'modal-hotel')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🏨 住宿導航・航班・計程車卡</h3>
+        <button class="close-btn" onclick="closeModal('modal-hotel')">✕</button>
+      </div>
+
+      <div class="info-card">
+        <h4>✈️ 中華航空航班</h4>
+        <div class="info-row"><strong>去程 12/15（二）CI100：</strong>桃園 09:30 → 成田 13:30</div>
+        <div class="info-row"><strong>回程 12/22（二）CI109：</strong>成田 19:30 → 桃園 22:45</div>
+        <div class="ev-actions">
+          <a class="act-btn act-map" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Taiwan+Taoyuan+International+Airport&travelmode=transit">🗺️ 導航去桃園機場</a>
+          <a class="act-btn act-map" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Narita+International+Airport&travelmode=transit">🗺️ 導航去成田機場</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>🛏️ 前 4 晚（12/15 – 12/19）：東京錦系町里士滿酒店</h4>
+        <div class="info-row">入住 14:00 後 ｜ 退房 11:00 前（錦糸町站南口）</div>
+        <div class="ev-actions">
+          <a class="act-btn act-map" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Keisei+Richmond+Hotel+Tokyo+Kinshicho&travelmode=transit">🗺️ 一鍵大眾運輸回飯店</a>
+          <button class="act-btn act-transit" onclick="showTaxiCard(1)">🚕 給司機看日文地址</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>🛏️ 後 3 晚（12/19 – 12/22）：Super Hotel 錦糸町站前</h4>
+        <div class="info-row">入住 15:00–24:00 ｜ 退房 10:00 前（錦糸町站北口）</div>
+        <div class="ev-actions">
+          <a class="act-btn act-map" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Super+Hotel+Tokyo+Kinshicho+Ekimae&travelmode=transit">🗺️ 一鍵大眾運輸回飯店</a>
+          <button class="act-btn act-transit" onclick="showTaxiCard(2)">🚕 給司機看日文地址</button>
+        </div>
+      </div>
+
+      <div id="taxi-display" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CURRENCY CALCULATOR ================= -->
+  <div class="modal-overlay" id="modal-calc" onclick="closeModalOutside(event, 'modal-calc')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>💴 日幣 ⇄ 台幣小計算機</h3>
+        <button class="close-btn" onclick="closeModal('modal-calc')">✕</button>
+      </div>
+
+      <div class="calc-input-group">
+        <label>輸入日幣金額（JPY ¥）</label>
+        <input type="number" id="jpy-input" class="calc-input" placeholder="例如 5500" inputmode="decimal" oninput="updateCalc()" />
+        <div class="quick-jpy">
+          <button class="qj-btn" onclick="setJpy(1000)">¥1,000</button>
+          <button class="qj-btn" onclick="setJpy(3000)">¥3,000</button>
+          <button class="qj-btn" onclick="setJpy(5500)">¥5,500 (免稅門檻)</button>
+          <button class="qj-btn" onclick="setJpy(10000)">¥10,000</button>
+          <button class="qj-btn" onclick="setJpy('')">清除</button>
+        </div>
+      </div>
+
+      <div class="calc-input-group">
+        <label>匯率設定（1 日幣 = 幾台幣，可自行修改）</label>
+        <input type="number" id="rate-input" class="calc-input" value="0.215" step="0.001" inputmode="decimal" oninput="updateCalc()" style="font-size:16px; padding:9px 12px;" />
+      </div>
+
+      <div class="calc-result-grid">
+        <div class="calc-res-box">
+          <div class="cr-lbl">含稅折合台幣</div>
+          <div class="cr-val" id="res-twd">NT$ 0</div>
+        </div>
+        <div class="calc-res-box">
+          <div class="cr-lbl">免稅 10% 後台幣</div>
+          <div class="cr-val" id="res-taxfree" style="color:var(--accent);">NT$ 0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CHECKLIST ================= -->
+  <div class="modal-overlay" id="modal-check" onclick="closeModalOutside(event, 'modal-check')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>✅ 行前＆必帶清單（自動記憶）</h3>
+        <button class="close-btn" onclick="closeModal('modal-check')">✕</button>
+      </div>
+      <div id="checklist-container"></div>
+      <div class="add-check-row">
+        <input type="text" id="new-check-input" placeholder="新增待辦或必帶物品..." />
+        <button onclick="addCheckItem()">新增</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= TRIP DATA =================
+    const mapDir = (q) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=transit`;
+
+    const tripDays = [
+      {
+        id: 1,
+        dayLabel: "Day 1",
+        date: "12/15（二）",
+        emoji: "✈️",
+        shortTitle: "抵達東京・晴空塔聖誕市集",
+        tags: [{ text: "CI100 抵達", cls: "" }, { text: "綠色車廂", cls: "green" }],
+        events: [
+          {
+            time: "07:00",
+            title: "台北出發 → 桃園國際機場",
+            desc: "搭乘華航 CI100（09:30 起飛，13:30 抵達成田機場）。建議提前 2.5 小時抵達辦理登機與托運。",
+            actions: [
+              { label: "🗺️ 桃園機場導航", url: mapDir("Taiwan Taoyuan International Airport"), cls: "act-map" },
+              { label: "🌐 華航官網", url: "https://www.china-airlines.com/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "14:45",
+            title: "成田機場 → 錦糸町（JR 總武線快速）",
+            desc: "免轉車直達錦糸町站！推薦用手機 Suica 升級「綠色車廂（Green Car）」，有面向前方的舒適雙人座。",
+            tip: "💡 上車前在月台綠色售票機或 Suica App 買好綠色車廂券，上車後刷感應區亮綠燈即可。",
+            actions: [
+              { label: "🗺️ 導航至里士滿酒店", url: mapDir("Keisei Richmond Hotel Tokyo Kinshicho"), cls: "act-map" },
+              { label: "🚆 JR 綠色車廂說明", url: "https://www.jreast.co.jp/multi/zh-CHT/greencar/", cls: "act-transit" }
+            ]
+          },
+          {
+            time: "16:15",
+            title: "東京錦系町里士滿酒店 Check-in",
+            desc: "辦理入住放行李、稍微整理儀容（14:00 後可入住，連住 4 晚至 12/19）。",
+            actions: [
+              { label: "🗺️ 飯店地圖", url: mapDir("Keisei Richmond Hotel Tokyo Kinshicho"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "17:00",
+            title: "晴空塔城（Solamachi）聖誕市集＆晚餐",
+            desc: "從錦糸町搭半藏門線 1 站即達押上。逛 4F 歐風聖誕市集、拍 40 萬顆燈海與限定點燈，順逛寶可夢中心、吉伊卡哇。",
+            tip: "🍽️ 晚餐推薦：晴空塔 6F 利久牛舌、六厘舍沾麵、Toriton 迴轉壽司；或回錦糸町吃「真鯛拉麵 麵魚」。",
+            actions: [
+              { label: "🗺️ 導航去晴空塔", url: mapDir("Tokyo Skytree Solamachi"), cls: "act-map" },
+              { label: "🌐 晴空塔城官網", url: "https://www.tokyo-solamachi.jp/tcn/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "21:30",
+            title: "SEIYU 24H 西友超市補貨",
+            desc: "回錦糸町站旁西友超市買暖暖包、飲用水、宵夜零食，為隔天與迪士尼做好準備。",
+            actions: [
+              { label: "🗺️ 西友錦糸町店", url: mapDir("Seiyu Kinshicho"), cls: "act-map" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        dayLabel: "Day 2",
+        date: "12/16（三）",
+        emoji: "🏯",
+        shortTitle: "築地・皇居・丸之內點燈・銀座",
+        tags: [{ text: "13:30 皇居", cls: "alert" }, { text: "必帶護照", cls: "alert" }],
+        events: [
+          {
+            time: "09:00",
+            title: "築地場外市場早午餐",
+            desc: "08:30 飯店出發避開通勤尖峰。逛築地吃海鮮丼、現做玉子燒、草莓大福，順路拍壯觀的築地本願寺。",
+            actions: [
+              { label: "🗺️ 導航去築地市場", url: mapDir("Tsukiji Outer Market"), cls: "act-map" },
+              { label: "🌐 築地場外市場官網", url: "https://www.tsukiji.or.jp/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "11:00",
+            title: "東京車站一番街 / 和田倉噴水公園星巴克",
+            desc: "提前移動至皇居周邊逛街或喝咖啡歇腳，避免趕不上皇居報到時間。",
+            actions: [
+              { label: "🗺️ 和田倉星巴克", url: mapDir("Starbucks Coffee Imperial Palace Outer Garden Wadakura Fountain Park"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "13:00",
+            title: "皇居一般參觀（桔梗門集合）",
+            desc: "13:00 抵達桔梗門報到，13:30 正式開始導覽（約 75 分鐘），沿途欣賞宮殿建築與園區景緻。",
+            tip: "⚠️ 務必攜帶「護照正本」與「預約確認信」，並穿好走的鞋！",
+            actions: [
+              { label: "🗺️ 導航至桔梗門", url: mapDir("Imperial Palace Kikyo-mon Gate"), cls: "act-map" },
+              { label: "🌐 宮內廳參觀官網", url: "https://sankan.kunaicho.go.jp/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "15:00",
+            title: "二重橋 → KITTE 屋頂庭園 → 丸之內聖誕點燈",
+            desc: "拍二重橋後到 KITTE 6F 免費拍東京車站紅磚全景；16:30 亮燈後漫步丸之內仲通欣賞香檳金燈海。",
+            actions: [
+              { label: "🗺️ KITTE 丸之內", url: mapDir("KITTE Marunouchi"), cls: "act-map" },
+              { label: "🗺️ 丸之內仲通", url: mapDir("Marunouchi Naka-dori"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "17:30",
+            title: "銀座逛街＆晚餐",
+            desc: "從丸之內散步進銀座，逛 UNIQLO 旗艦店、無印良品、LOFT、GINZA SIX。",
+            tip: "🍽️ 晚餐推薦：銀座篝雞白湯拉麵、炸豬排檍、或敘敘苑燒肉。",
+            actions: [
+              { label: "🗺️ 導航至銀座", url: mapDir("GINZA SIX"), cls: "act-map" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        dayLabel: "Day 3",
+        date: "12/17（四）",
+        emoji: "🌋",
+        shortTitle: "東京迪士尼海洋（DisneySea）",
+        tags: [{ text: "直達巴士", cls: "green" }, { text: "留看煙火", cls: "" }],
+        events: [
+          {
+            time: "07:00",
+            title: "錦糸町南口搭「晴空塔穿梭巴士」直達園區",
+            desc: "免轉車直達迪士尼海洋門口（車程約 45–55 分鐘），可直接刷 Suica 上車，建議提早排隊確保座位。",
+            actions: [
+              { label: "🗺️ 錦糸町南口巴士站", url: mapDir("Kinshicho Station South Exit Bus Terminal"), cls: "act-map" },
+              { label: "🚌 直達巴士時刻表", url: "https://www.tobu-bus.com/tcn/skytree/tdr.html", cls: "act-transit" }
+            ]
+          },
+          {
+            time: "08:00",
+            title: "東京迪士尼海洋全日暢玩（主攻夢幻泉鄉）",
+            desc: "一入園立刻打開官方 App 搶 DPA（付費快通）與免費 40 週年優先入場卡。留到晚上欣賞水上表演與 20:30 聖誕煙火！",
+            tip: "🧣 海邊入夜風非常大，暖暖包、圍巾、手套、行動電源務必帶齊。",
+            actions: [
+              { label: "🗺️ 迪士尼海洋地圖", url: mapDir("Tokyo DisneySea"), cls: "act-map" },
+              { label: "🌐 迪士尼官方網站", url: "https://www.tokyodisneyresort.jp/tc/tds/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "21:00",
+            title: "搭直達巴士回錦糸町休息",
+            desc: "直接坐回錦糸町飯店旁，回寬敞大房間舒緩雙腿。",
+            actions: [
+              { label: "🗺️ 導航回里士滿酒店", url: mapDir("Keisei Richmond Hotel Tokyo Kinshicho"), cls: "act-map" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        dayLabel: "Day 4",
+        date: "12/18（五）",
+        emoji: "🌊",
+        shortTitle: "郊區二選一：鎌倉 / 高尾山",
+        tags: [{ text: "看天氣決定", cls: "green" }, { text: "可切換方案", cls: "" }],
+        options: [
+          {
+            name: "🌊 方案 A：鎌倉＋江之島（主推）",
+            events: [
+              {
+                time: "08:30",
+                title: "錦糸町一車直達鎌倉（JR 橫須賀線）",
+                desc: "搭 JR 總武線快速直通橫須賀線，免轉車約 65 分鐘抵達鎌倉站（一樣可加購綠色車廂）。",
+                actions: [
+                  { label: "🗺️ 導航去鎌倉站", url: mapDir("Kamakura Station"), cls: "act-map" }
+                ]
+              },
+              {
+                time: "10:00",
+                title: "小町通美食＆鶴岡八幡宮",
+                desc: "逛熱鬧的小町通老街吃吻仔魚丼、抹茶甜點，參拜鎌倉代表神社「鶴岡八幡宮」。",
+                actions: [
+                  { label: "🗺️ 小町通", url: mapDir("Komachi Street Kamakura"), cls: "act-map" },
+                  { label: "🗺️ 鶴岡八幡宮", url: mapDir("Tsurugaoka Hachimangu"), cls: "act-map" }
+                ]
+              },
+              {
+                time: "13:00",
+                title: "搭江之電：鎌倉大佛＆灌籃高手平交道",
+                desc: "搭復古江之電電車，先看高德院鎌倉大佛，再至鎌倉高校前站拍經典海景平交道。",
+                actions: [
+                  { label: "🗺️ 鎌倉大佛", url: mapDir("Kotoku-in"), cls: "act-map" },
+                  { label: "🗺️ 鎌倉高校前平交道", url: mapDir("Kamakurakokomae Station"), cls: "act-map" },
+                  { label: "🚆 江之電官網", url: "https://www.enoden.co.jp/tc/", cls: "act-transit" }
+                ]
+              },
+              {
+                time: "15:30",
+                title: "江之島夕陽富士山＆「湘南寶石」點燈",
+                desc: "天氣好時可看見海面與富士山同框，傍晚欣賞關東三大冬季點燈之一「湘南寶石」。晚上早點回飯店整理行李（隔天換飯店）。",
+                actions: [
+                  { label: "🗺️ 江之島展望燈塔", url: mapDir("Enoshima Sea Candle"), cls: "act-map" }
+                ]
+              }
+            ]
+          },
+          {
+            name: "⛰️ 方案 B：高尾山半日＋新宿（候補）",
+            events: [
+              {
+                time: "09:30",
+                title: "錦糸町 → 新宿轉京王線 → 高尾山口站",
+                desc: "前一天迪士尼累了就選這條！睡飽出發，搭車約 85 分鐘抵達山腳。",
+                actions: [
+                  { label: "🗺️ 高尾山口站", url: mapDir("Takaosanguchi Station"), cls: "act-map" },
+                  { label: "🚡 高尾山纜車官網", url: "https://www.takaotozan.co.jp/", cls: "act-transit" }
+                ]
+              },
+              {
+                time: "11:00",
+                title: "搭纜車上山 → 藥王院 → 山頂遠眺富士山",
+                desc: "搭纜車或吊椅輕鬆上山，沿鋪設完善的 1 號步道散步至山頂，12 月乾燥天氣看到富士山機率超高！",
+                tip: "🍡 山上必吃現烤三福糰子與天狗燒；下山可順泡京王高尾山溫泉。",
+                actions: [
+                  { label: "🗺️ 高尾山山頂", url: mapDir("Mount Takao Summit"), cls: "act-map" }
+                ]
+              },
+              {
+                time: "15:30",
+                title: "搭京王線直回新宿逛街＆吃晚餐",
+                desc: "下山免轉車直達新宿商圈逛街吃美食，晚上回錦糸町整理行李準備明早換飯店。",
+                actions: [
+                  { label: "🗺️ 新宿站", url: mapDir("Shinjuku Station"), cls: "act-map" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        dayLabel: "Day 5",
+        date: "12/19（六）",
+        emoji: "🎨",
+        shortTitle: "換飯店・黑貓神社・梵谷・六本木鐵塔",
+        tags: [{ text: "換飯店", cls: "alert" }, { text: "梵谷特展", cls: "" }],
+        events: [
+          {
+            time: "09:15",
+            title: "里士滿退房 → 寄放行李至 Super Hotel",
+            desc: "最晚 11:00 前從里士滿退房，步行約 5–8 分鐘把行李推到北口的 Super Hotel 櫃台寄放。",
+            actions: [
+              { label: "🗺️ 步行至 Super Hotel", url: mapDir("Super Hotel Tokyo Kinshicho Ekimae"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "10:15",
+            title: "駒込「妙義神社」（黑貓神社）",
+            desc: "參拜東京人氣黑貓神社、拍狛貓，購買超美彩繪玻璃「黎明守／靜謐守」與透明御朱印。",
+            tip: "⚠️ 社務所 12:00–13:00 午休，務必早上先到！出發前可瞄一眼官方 IG 確認無臨時休務。",
+            actions: [
+              { label: "🗺️ 導航至妙義神社", url: mapDir("Myogi Shrine Komagome"), cls: "act-map" },
+              { label: "🌐 妙義神社官網", url: "https://www.myogi.tokyo/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "11:45",
+            title: "上野午餐（搭山手線 8 分鐘即達）",
+            desc: "在上野車站周邊享用午餐，休息補體力。",
+            tip: "🍽️ 午餐推薦：鴨 to 蔥拉麵、山家炸豬排、或上野公園星巴克。",
+            actions: [
+              { label: "🗺️ 鴨 to 蔥拉麵", url: mapDir("Ramen Kamo to Negi Ueno"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "13:30",
+            title: "東京都美術館：梵谷《隆河上的星夜》特展",
+            desc: "欣賞《奧賽美術館典藏》百年特展，親眼看梵谷《隆河上的星夜》、米勒《拾穗》等大師真跡與展覽周邊。",
+            tip: "🎫 週六人潮較多，建議出發前先於官網預約日時指定票。",
+            actions: [
+              { label: "🗺️ 東京都美術館", url: mapDir("Tokyo Metropolitan Art Museum"), cls: "act-map" },
+              { label: "🌐 美術館官網", url: "https://www.tobikan.jp/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "16:30",
+            title: "六本木櫸木坂聖誕燈海 → 東京鐵塔＋增上寺",
+            desc: "從上野搭日比谷線免轉車直達六本木！17:00 拍銀白色燈海＋東京鐵塔同框、逛六本木聖誕市集，再搭車 5–10 分鐘去增上寺近距離拍紅白東京鐵塔。",
+            actions: [
+              { label: "🗺️ 六本木櫸木坂", url: mapDir("Roppongi Keyakizaka Dori"), cls: "act-map" },
+              { label: "🗺️ 增上寺＆東京鐵塔", url: mapDir("Zojo-ji Temple"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "21:00",
+            title: "回錦糸町 Super Hotel 正式入住",
+            desc: "領取房卡入住休息（15:00–24:00 皆可辦理入住）。",
+            actions: [
+              { label: "🗺️ 導航回 Super Hotel", url: mapDir("Super Hotel Tokyo Kinshicho Ekimae"), cls: "act-map" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        dayLabel: "Day 6",
+        date: "12/20（日）",
+        emoji: "🌃",
+        shortTitle: "明治神宮・新宿・澀谷 SKY・表參道",
+        tags: [{ text: "SHIBUYA SKY", cls: "alert" }, { text: "表參道點燈", cls: "" }],
+        events: [
+          {
+            time: "09:00",
+            title: "明治神宮森林參道",
+            desc: "吃完 Super Hotel 免費早餐出發，早上的明治神宮空氣清新、人潮較少，漫步巨木參道非常療癒。",
+            actions: [
+              { label: "🗺️ 導航去明治神宮", url: mapDir("Meiji Jingu"), cls: "act-map" },
+              { label: "🌐 明治神宮官網", url: "https://www.meijijingu.or.jp/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "10:45",
+            title: "新宿逛街＆午餐",
+            desc: "搭 JR 山手線 2 站（4 分鐘）到新宿。逛伊勢丹、LUMINE 百貨，拍新宿東口 3D 巨貓與歌舞伎町哥吉拉。",
+            actions: [
+              { label: "🗺️ 新宿站東口", url: mapDir("Cross Shinjuku Vision"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "14:00",
+            title: "澀谷商圈（PARCO・十字路口）",
+            desc: "搭山手線 3 站到澀谷，逛澀谷 PARCO（任天堂專賣店、寶可夢中心、JUMP SHOP）與經典十字路口。",
+            actions: [
+              { label: "🗺️ 澀谷 PARCO", url: mapDir("Shibuya PARCO"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "16:30",
+            title: "SHIBUYA SKY 日落與百萬夜景",
+            desc: "登上 229 公尺露天展望台，一次收下夕陽富士山與東京夜景！",
+            tip: "🎫 日落時段超搶手，務必提早於官網搶票。",
+            actions: [
+              { label: "🗺️ SHIBUYA SKY", url: mapDir("SHIBUYA SKY"), cls: "act-map" },
+              { label: "🌐 官方購票網", url: "https://www.shibuya-scramble-square.com/sky/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "18:30",
+            title: "表參道聖誕點燈＆晚餐",
+            desc: "搭地鐵 1 站或散步至表參道，欣賞綿延 1.1 公里的香檳金林蔭燈海（亮燈至 22:00）並享用晚餐，21:30 前回飯店休息。",
+            actions: [
+              { label: "🗺️ 表參道 Hills", url: mapDir("Omotesando Hills"), cls: "act-map" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        dayLabel: "Day 7",
+        date: "12/21（一）",
+        emoji: "🏰",
+        shortTitle: "迪士尼樂園 or 自由補貨日",
+        tags: [{ text: "可切換方案", cls: "green" }],
+        options: [
+          {
+            name: "🏰 方案 A：東京迪士尼樂園",
+            events: [
+              {
+                time: "07:00",
+                title: "錦糸町南口搭直達巴士去迪士尼樂園",
+                desc: "一樣免轉車直達園區門口，平日入園排隊更輕鬆！",
+                actions: [
+                  { label: "🗺️ 錦糸町巴士站", url: mapDir("Kinshicho Station South Exit Bus Terminal"), cls: "act-map" },
+                  { label: "🚌 巴士時刻表", url: "https://www.tobu-bus.com/tcn/skytree/tdr.html", cls: "act-transit" }
+                ]
+              },
+              {
+                time: "08:00",
+                title: "東京迪士尼樂園聖誕全日遊",
+                desc: "拍仙履奇緣城堡、玩美女與野獸（建議買 DPA）、看聖誕限定日間遊行與夜間電子大遊行。",
+                actions: [
+                  { label: "🗺️ 迪士尼樂園", url: mapDir("Tokyo Disneyland"), cls: "act-map" },
+                  { label: "🌐 迪士尼樂園官網", url: "https://www.tokyodisneyresort.jp/tc/tdl/", cls: "act-web" }
+                ]
+              }
+            ]
+          },
+          {
+            name: "🛍️ 方案 B：睡飽＋市區自由補貨",
+            events: [
+              {
+                time: "10:30",
+                title: "睡到自然醒・錦糸町周邊／秋葉原補貨",
+                desc: "若前幾天走累了，這天就放鬆逛街！逛錦糸町 PARCO、阿卡將、或搭 JR 6 分鐘去秋葉原逛電器與動漫。",
+                actions: [
+                  { label: "🗺️ 錦糸町 PARCO", url: mapDir("Kinshicho PARCO"), cls: "act-map" },
+                  { label: "🗺️ 秋葉原 Yodobashi", url: mapDir("Yodobashi Akiba"), cls: "act-map" }
+                ]
+              },
+              {
+                time: "18:00",
+                title: "慶功燒肉大餐＆打包行李",
+                desc: "在錦糸町吃頓高評價燒肉（焼肉ここから 或 牛 8），回飯店把戰利品裝箱秤重。",
+                actions: [
+                  { label: "🗺️ 焼肉ここから 錦糸町", url: mapDir("Yakiniku Kokokara Kinshicho"), cls: "act-map" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        dayLabel: "Day 8",
+        date: "12/22（二）",
+        emoji: "🏮",
+        shortTitle: "淺草寺巡禮・平安返台",
+        tags: [{ text: "10:00 前退房", cls: "alert" }, { text: "19:30 起飛", cls: "" }],
+        events: [
+          {
+            time: "09:30",
+            title: "Super Hotel 退房＆寄放行李",
+            desc: "⚠️ 務必於 10:00 前完成退房，大件行李直接寄放於飯店櫃台。",
+            actions: [
+              { label: "🗺️ Super Hotel", url: mapDir("Super Hotel Tokyo Kinshicho Ekimae"), cls: "act-map" }
+            ]
+          },
+          {
+            time: "10:15",
+            title: "淺草寺雷門・仲見世通・最後採買",
+            desc: "從錦糸町搭車或計程車約 10 分鐘抵達！拍雷門大燈籠、抽籤、逛仲見世通買伴手禮。",
+            tip: "🍽️ 午餐推薦：淺草今半（壽喜燒）、大黑家天婦羅、或龜十銅鑼燒。",
+            actions: [
+              { label: "🗺️ 導航去淺草寺", url: mapDir("Senso-ji"), cls: "act-map" },
+              { label: "🌐 淺草寺官網", url: "https://www.senso-ji.jp/", cls: "act-web" }
+            ]
+          },
+          {
+            time: "15:15",
+            title: "回錦糸町飯店領行李 → 16:00 搭車去機場",
+            desc: "16:00 搭 JR 總武線快速（綠色車廂）免轉車直達成田機場（約 17:20 抵達），辦理華航 CI109 報到（19:30 起飛，22:45 降落桃園）。",
+            actions: [
+              { label: "🗺️ 導航至成田機場", url: mapDir("Narita International Airport"), cls: "act-map" },
+              { label: "🚆 JR 東日本官網", url: "https://www.jreast.co.jp/multi/zh-CHT/", cls: "act-transit" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ================= RENDER HOME GRID =================
+    const gridEl = document.getElementById("days-grid");
+    tripDays.forEach((d) => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+      card.onclick = () => openDay(d.id);
+      card.innerHTML = `
+        <div>
+          <div class="dc-top">
+            <span class="dc-day">${d.dayLabel}</span>
+            <span class="dc-emoji">${d.emoji}</span>
+          </div>
+          <div class="dc-date">${d.date}</div>
+          <div class="dc-title">${d.shortTitle}</div>
+        </div>
+        <div class="dc-tags">
+          ${d.tags.map(t => `<span class="dc-tag ${t.cls}">${t.text}</span>`).join("")}
+        </div>
+      `;
+      gridEl.appendChild(card);
+    });
+
+    // ================= DAY DETAIL LOGIC =================
+    let currentDayId = 1;
+    let currentOptionIdx = 0;
+
+    function openDay(id, optIdx = 0) {
+      currentDayId = id;
+      currentOptionIdx = optIdx;
+      const day = tripDays.find(d => d.id === id);
+      if (!day) return;
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("detail-view").style.display = "block";
+      document.getElementById("dock-home").classList.remove("active");
+
+      document.getElementById("detail-title").textContent = `${day.dayLabel}｜${day.date}`;
+      document.getElementById("detail-sub").textContent = day.shortTitle;
+
+      document.getElementById("prev-day-btn").disabled = (id === 1);
+      document.getElementById("next-day-btn").disabled = (id === tripDays.length);
+
+      const tabsWrap = document.getElementById("option-tabs-wrap");
+      tabsWrap.innerHTML = "";
+
+      let eventsToRender = day.events || [];
+      if (day.options) {
+        const tabsDiv = document.createElement("div");
+        tabsDiv.className = "option-tabs";
+        day.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = `option-tab ${idx === optIdx ? "active" : ""}`;
+          btn.textContent = opt.name;
+          btn.onclick = () => openDay(id, idx);
+          tabsDiv.appendChild(btn);
+        });
+        tabsWrap.appendChild(tabsDiv);
+        eventsToRender = day.options[optIdx].events;
+      }
+
+      const tl = document.getElementById("detail-timeline");
+      tl.innerHTML = eventsToRender.map(ev => `
+        <div class="event-card">
+          <div class="ev-header">
+            <span class="ev-time">${ev.time}</span>
+            <div class="ev-title">${ev.title}</div>
+          </div>
+          <div class="ev-desc">${ev.desc}</div>
+          ${ev.tip ? `<div class="ev-tip">${ev.tip}</div>` : ""}
+          ${ev.actions && ev.actions.length ? `
+            <div class="ev-actions">
+              ${ev.actions.map(a => `<a class="act-btn ${a.cls}" href="${a.url}" target="_blank" rel="noopener">${a.label}</a>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function stepDay(delta) {
+      const next = currentDayId + delta;
+      if (next >= 1 && next <= tripDays.length) {
+        openDay(next, 0);
+      }
+    }
+
+    function showHome() {
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+      document.getElementById("dock-home").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // ================= MODALS =================
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function closeModalOutside(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // ================= TAXI CARD =================
+    function showTaxiCard(hotelNum) {
+      const box = document.getElementById("taxi-display");
+      box.style.display = "block";
+      if (hotelNum === 1) {
+        box.innerHTML = `
+          <div class="taxi-card">
+            <div class="taxi-note">運転手さん、こちらまでお願いします（12/15–12/19）</div>
+            <div class="taxi-jp-name">京成リッチモンドホテル<br>東京錦糸町</div>
+            <div class="taxi-jp-addr">〒130-0022<br>東京都墨田区江東橋 3-2-7</div>
+            <div class="taxi-note">TEL: 03-6659-6777（錦糸町駅南口より徒歩5分）</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="taxi-card">
+            <div class="taxi-note">運転手さん、こちらまでお願いします（12/19–12/22）</div>
+            <div class="taxi-jp-name">スーパーホテル<br>東京・錦糸町駅前</div>
+            <div class="taxi-jp-addr">〒130-0013<br>東京都墨田区錦糸 1-4-12</div>
+            <div class="taxi-note">TEL: 03-5637-9000（錦糸町駅北口より徒歩3分）</div>
+          </div>
+        `;
+      }
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ================= CURRENCY CALCULATOR =================
+    function setJpy(val) {
+      document.getElementById("jpy-input").value = val;
+      updateCalc();
+    }
+    function updateCalc() {
+      const jpy = parseFloat(document.getElementById("jpy-input").value) || 0;
+      const rate = parseFloat(document.getElementById("rate-input").value) || 0.215;
+      const twd = Math.round(jpy * rate);
+      const taxFreeTwd = Math.round((jpy / 1.1) * rate);
+      document.getElementById("res-twd").textContent = `NT$ ${twd.toLocaleString()}`;
+      document.getElementById("res-taxfree").textContent = `NT$ ${taxFreeTwd.toLocaleString()}`;
+    }
+
+    // ================= CHECKLIST (LocalStorage) =================
+    const STORAGE_KEY = "tokyo_xmas_2026_checklist_v1";
+    const defaultChecklist = [
+      { text: "🎫 購買東京迪士尼門票並綁定官方 App", done: false },
+      { text: "🎫 預約 SHIBUYA SKY（12/20 日落場）", done: false },
+      { text: "🎫 預約東京都美術館梵谷特展票（12/19）", done: false },
+      { text: "📱 iPhone Apple Pay 綁定 Suica 西瓜卡", done: false },
+      { text: "🛂 12/16 皇居參觀：護照正本＋預約信", done: false },
+      { text: "🧣 保暖裝備：圍巾、手套、毛帽、暖暖包", done: false },
+      { text: "🔋 行動電源、日本網卡 / eSIM、轉接頭", done: false }
+    ];
+
+    function loadChecklist() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : defaultChecklist;
+      } catch {
+        return defaultChecklist;
+      }
+    }
+
+    let checklist = loadChecklist();
+
+    function saveChecklist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist)); } catch {}
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById("checklist-container");
+      wrap.innerHTML = checklist.map((item, idx) => `
+        <label class="check-item ${item.done ? "done" : ""}">
+          <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleCheck(${idx})" />
+          <span>${item.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleCheck(idx) {
+      checklist[idx].done = !checklist[idx].done;
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function addCheckItem() {
+      const inp = document.getElementById("new-check-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      checklist.push({ text: val, done: false });
+      inp.value = "";
+      saveChecklist();
+      renderChecklist();
+    }
+
+    renderChecklist();
+
+    // ================= LIVE TOKYO WEATHER =================
+    function weatherCodeToInfo(code) {
+      if (code === 0) return { icon: "☀️", text: "晴朗" };
+      if (code <= 3) return { icon: "⛅", text: "多雲時晴" };
+      if (code <= 48) return { icon: "🌫️", text: "起霧" };
+      if (code <= 67) return { icon: "🌧️", text: "有雨" };
+      if (code <= 77) return { icon: "❄️", text: "降雪" };
+      if (code <= 82) return { icon: "🌦️", text: "陣雨" };
+      return { icon: "⛈️", text: "雷雨" };
+    }
+
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6967&longitude=139.8144&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo")
+      .then(r => r.json())
+      .then(data => {
+        const cur = data.current;
+        const info = weatherCodeToInfo(cur.weather_code);
+        document.getElementById("w-icon").textContent = info.icon;
+        document.getElementById("w-temp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("w-desc").textContent = `${info.text}・體感 ${Math.round(cur.apparent_temperature)}°C`;
+        document.getElementById("w-hl").textContent = `今日 ${Math.round(data.daily.temperature_2m_min[0])}° ~ ${Math.round(data.daily.temperature_2m_max[0])}°`;
+
+        const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+        const fcEl = document.getElementById("w-forecast");
+        fcEl.innerHTML = data.daily.time.map((t, i) => {
+          const dt = new Date(t + "T00:00:00");
+          const label = i === 0 ? "今天" : `${dt.getMonth()+1}/${dt.getDate()}(${weekdays[dt.getDay()]})`;
+          const wi = weatherCodeToInfo(data.daily.weather_code[i]);
+          const rain = data.daily.precipitation_probability_max[i] ?? 0;
+          return `
+            <div class="wf-item">
+              <div>${label}</div>
+              <div class="wf-icon">${wi.icon}</div>
+              <div>${Math.round(data.daily.temperature_2m_min[i])}°/${Math.round(data.daily.temperature_2m_max[i])}°</div>
+              <div class="wf-rain">💧${rain}%</div>
+            </div>
+          `;
+        }).join("");
+      })
+      .catch(() => {
+        document.getElementById("w-desc").textContent = "離線中（連網後自動更新）";
+      });
+  </script>
+</body>
+</html>
